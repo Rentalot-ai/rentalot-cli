@@ -74,10 +74,12 @@ run: ## Run main package
 uninstall: ## Uninstall rentalot
 	@./uninstall.sh
 
-sync-schema: ## Sync OpenAPI spec from running rentalot dev server (make dev in ../rentalot)
-	@mkdir -p internal/api
-	@curl -sf http://localhost:3000/api/v1/openapi.json | jq . > internal/api/openapi.json
-	@echo "Wrote internal/api/openapi.json"
+SCHEMA_URL ?= https://rentalot.ai/api/v1/openapi.json
+API_CONTRACT = cmd/rentalot/testdata/api-contract.json
+sync-schema: ## Refresh the API contract the command tests check (SCHEMA_URL=file:///path/openapi.json for a local export)
+	@curl -sfL "$(SCHEMA_URL)" | jq -S -f scripts/api-contract.jq > $(API_CONTRACT).tmp
+	@test -s $(API_CONTRACT).tmp && mv -f $(API_CONTRACT).tmp $(API_CONTRACT)
+	@echo "Wrote $(API_CONTRACT)"
 
 ##@ E2E Tests
 

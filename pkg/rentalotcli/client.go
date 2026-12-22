@@ -95,12 +95,18 @@ func (c *Client) Get(ctx context.Context, path string, params QueryParams) (*htt
 
 // Post performs an authenticated POST request with a JSON body.
 func (c *Client) Post(ctx context.Context, path string, body any) (*http.Response, error) {
-	return c.doJSON(ctx, http.MethodPost, c.baseURL+path, body)
+	return c.doJSON(ctx, http.MethodPost, c.baseURL+path, "", body)
+}
+
+// PostIdempotent is Post with an Idempotency-Key: repeating the same request with
+// the same key performs it once. An empty key sends an ordinary POST.
+func (c *Client) PostIdempotent(ctx context.Context, path, key string, body any) (*http.Response, error) {
+	return c.doJSON(ctx, http.MethodPost, c.baseURL+path, key, body)
 }
 
 // Patch performs an authenticated PATCH request with a JSON body.
 func (c *Client) Patch(ctx context.Context, path string, body any) (*http.Response, error) {
-	return c.doJSON(ctx, http.MethodPatch, c.baseURL+path, body)
+	return c.doJSON(ctx, http.MethodPatch, c.baseURL+path, "", body)
 }
 
 // Delete performs an authenticated DELETE request.
@@ -108,7 +114,7 @@ func (c *Client) Delete(ctx context.Context, path string) (*http.Response, error
 	return c.do(ctx, http.MethodDelete, c.baseURL+path, nil)
 }
 
-func (c *Client) doJSON(ctx context.Context, method, rawURL string, body any) (*http.Response, error) {
+func (c *Client) doJSON(ctx context.Context, method, rawURL, idempotencyKey string, body any) (*http.Response, error) {
 	var buf strings.Builder
 	if err := json.NewEncoder(&buf).Encode(body); err != nil {
 		return nil, fmt.Errorf("encoding request body: %w", err)
@@ -118,6 +124,9 @@ func (c *Client) doJSON(ctx context.Context, method, rawURL string, body any) (*
 		return nil, fmt.Errorf("creating request: %w", err)
 	}
 	req.Header.Set("Content-Type", "application/json")
+	if idempotencyKey != "" {
+		req.Header.Set("Idempotency-Key", idempotencyKey)
+	}
 	req.Header.Set("Authorization", "Bearer "+c.apiKey)
 	resp, err := c.httpClient.Do(req)
 	if err != nil {

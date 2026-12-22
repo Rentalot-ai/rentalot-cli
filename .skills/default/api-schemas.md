@@ -257,6 +257,7 @@ All optional: `title`, `description`, `startTime`, `endTime`, `timeZone`, `locat
 | content | string | Draft body |
 | channel | string | `sms` / `whatsapp` / `email` / `gmail` / `telegram` |
 | status | string | `pending` / `sent` / `expired` |
+| deliveryState | string or null | `sending`, or `unknown`: it may already have been delivered, so do not send it again; the owner settles it in Approvals |
 | expiresAt | string | ISO 8601 (24h after creation) |
 | createdAt | string | ISO 8601 |
 | updatedAt | string | ISO 8601 |

@@ -48,13 +48,13 @@ func TestSettingsBusinessNameZV9Update(t *testing.T) {
 		{
 			name:     "combine with followups",
 			args:     []string{"--business-name", "Cedar Rentals", "--followup-enabled", "false", "--followup-delay", "48"},
-			want:     map[string]any{"businessName": "Cedar Rentals", "followup_enabled": false, "followup_delay_hours": float64(48)},
+			want:     map[string]any{"businessName": "Cedar Rentals", "followupEnabled": false, "followupIdleHours": float64(48)},
 			wantName: "Cedar Rentals",
 		},
 		{
 			name:     "omit when absent",
 			args:     []string{"--followup-enabled", "true"},
-			want:     map[string]any{"followup_enabled": true},
+			want:     map[string]any{"followupEnabled": true},
 			wantName: "Existing Rentals",
 		},
 	}

@@ -642,14 +642,6 @@ func TestWorkflowsGetCmd(t *testing.T) {
 	}
 }
 
-func TestWorkflowsCreateCmd(t *testing.T) {
-	handler := jsonHandler(t, http.MethodPost, "/api/v1/workflows", http.StatusCreated, map[string]any{"id": "w1"})
-	_, err := executeCommand(t, handler, workflowsCreateCmd(), "--name", "auto-reply", "--type", "notification")
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-}
-
 func TestWorkflowsCreateCmd_MissingName(t *testing.T) {
 	handler := func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) }
 	_, err := executeCommand(t, handler, workflowsCreateCmd())
@@ -693,7 +685,7 @@ func TestConversationsGetCmd(t *testing.T) {
 
 func TestConversationsSearchCmd(t *testing.T) {
 	handler := func(w http.ResponseWriter, r *http.Request) {
-		if got := r.URL.Query().Get("q"); got != "rent" {
+		if got := r.URL.Query().Get("query"); got != "rent" {
 			t.Errorf("q = %q, want rent", got)
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -725,28 +717,6 @@ func TestSessionsListCmd(t *testing.T) {
 
 func TestSessionsGetCmd(t *testing.T) {
 	_, err := executeCommand(t, jsonHandler(t, http.MethodGet, "/api/v1/sessions/s1", http.StatusOK, map[string]any{"id": "s1"}), sessionsGetCmd(), "s1")
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-}
-
-func TestSessionsReviewCmd(t *testing.T) {
-	handler := func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			t.Errorf("method = %q, want POST", r.Method)
-		}
-		if r.URL.Path != "/api/v1/sessions/s1/review" {
-			t.Errorf("path = %q", r.URL.Path)
-		}
-		var body map[string]any
-		_ = json.NewDecoder(r.Body).Decode(&body)
-		if body["rating"] != float64(5) {
-			t.Errorf("rating = %v, want 5", body["rating"])
-		}
-		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]any{"status": "ok"})
-	}
-	_, err := executeCommand(t, handler, sessionsReviewCmd(), "s1", "--rating", "5", "--notes", "great")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -813,10 +783,10 @@ func TestShowingsCancelCmd(t *testing.T) {
 
 func TestShowingsCheckAvailabilityCmd(t *testing.T) {
 	handler := func(w http.ResponseWriter, r *http.Request) {
-		if got := r.URL.Query().Get("property_id"); got != "p1" {
+		if got := r.URL.Query().Get("propertyId"); got != "p1" {
 			t.Errorf("property_id = %q, want p1", got)
 		}
-		if got := r.URL.Query().Get("date"); got != "2026-03-20" {
+		if got := r.URL.Query().Get("preferredDate"); got != "2026-03-20" {
 			t.Errorf("date = %q, want 2026-03-20", got)
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -839,7 +809,7 @@ func TestShowingsCheckAvailabilityCmd_MissingFlags(t *testing.T) {
 // --- Settings ---
 
 func TestSettingsGetCmd(t *testing.T) {
-	data := map[string]any{"followup_enabled": true, "followup_delay_hours": 24}
+	data := map[string]any{"data": map[string]any{"followupEnabled": true, "followupIdleHours": 24}}
 	_, err := executeCommand(t, jsonHandler(t, http.MethodGet, "/api/v1/settings", http.StatusOK, data), settingsGetCmd())
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
@@ -1085,10 +1055,13 @@ func TestWebhooksListCmd_TableOutput(t *testing.T) {
 }
 
 func TestSettingsGetCmd_TableOutput(t *testing.T) {
-	data := map[string]any{"followup_enabled": true, "followup_delay_hours": 24}
-	_, err := executeCommandTable(t, jsonHandler(t, http.MethodGet, "/api/v1/settings", http.StatusOK, data), settingsGetCmd())
+	data := map[string]any{"data": map[string]any{"followupEnabled": true, "followupIdleHours": 24}}
+	out, err := executeCommandTable(t, jsonHandler(t, http.MethodGet, "/api/v1/settings", http.StatusOK, data), settingsGetCmd())
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
+	}
+	if !strings.Contains(out, "followupIdleHours") || strings.Contains(out, "map[") {
+		t.Errorf("want one row per setting, got:\n%s", out)
 	}
 }
 
@@ -1262,7 +1235,7 @@ func TestPollJobStatus_Completed(t *testing.T) {
 
 func TestConversationsListCmd_WithContactID(t *testing.T) {
 	handler := func(w http.ResponseWriter, r *http.Request) {
-		if got := r.URL.Query().Get("contact_id"); got != "c1" {
+		if got := r.URL.Query().Get("contactId"); got != "c1" {
 			t.Errorf("contact_id = %q, want c1", got)
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -1276,7 +1249,7 @@ func TestConversationsListCmd_WithContactID(t *testing.T) {
 
 func TestSessionsListCmd_WithContactID(t *testing.T) {
 	handler := func(w http.ResponseWriter, r *http.Request) {
-		if got := r.URL.Query().Get("contact_id"); got != "c1" {
+		if got := r.URL.Query().Get("contactId"); got != "c1" {
 			t.Errorf("contact_id = %q, want c1", got)
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -1290,10 +1263,10 @@ func TestSessionsListCmd_WithContactID(t *testing.T) {
 
 func TestShowingsListCmd_WithFilters(t *testing.T) {
 	handler := func(w http.ResponseWriter, r *http.Request) {
-		if got := r.URL.Query().Get("property_id"); got != "p1" {
+		if got := r.URL.Query().Get("propertyId"); got != "p1" {
 			t.Errorf("property_id = %q, want p1", got)
 		}
-		if got := r.URL.Query().Get("contact_id"); got != "c1" {
+		if got := r.URL.Query().Get("contactId"); got != "c1" {
 			t.Errorf("contact_id = %q, want c1", got)
 		}
 		w.Header().Set("Content-Type", "application/json")

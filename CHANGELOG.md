@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- showings, conversations, sessions, webhooks, workflows and settings commands now send the field names the API accepts; creating a showing, checking availability, searching conversations and reviewing a session failed before, and some filters were ignored.
+
+### Added
+
+- showings create and update accept --duration; showings create accepts --title and --idempotency-key; showings availability accepts --date-from and --date-to.
+
+### Changed
+
+- sessions review takes --status approved or denied instead of --rating; workflows create takes --trigger and --file with steps instead of --type; webhooks create requires --events.
+
 ## [0.2.1] - 2026-10-09
 
 ### Fixed

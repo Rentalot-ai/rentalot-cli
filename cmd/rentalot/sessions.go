@@ -29,7 +29,7 @@ func sessionsListCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			params := f.toQueryParams()
 			if contactID != "" {
-				params["contact_id"] = contactID
+				params["contactId"] = contactID
 			}
 			client := clientFromContext(cmd)
 			resp, err := client.Get(cmd.Context(), "/api/v1/sessions", params)
@@ -50,10 +50,10 @@ func sessionsListCmd() *cobra.Command {
 			rows := [][]string{}
 			for _, m := range extractList(raw) {
 				rows = append(rows, []string{
-					str(m, "id"), str(m, "contact_id"), str(m, "property_id"), str(m, "status"), str(m, "started_at"),
+					str(m, "id"), str(m, "contactId"), str(m, "workflowTemplateId"), str(m, "status"), str(m, "reviewStatus"), str(m, "createdAt"),
 				})
 			}
-			printTable([]string{"ID", "CONTACT", "PROPERTY", "STATUS", "STARTED AT"}, rows)
+			printTable([]string{"ID", "CONTACT", "WORKFLOW", "STATUS", "REVIEW", "CREATED AT"}, rows)
 			return nil
 		},
 	}
@@ -83,19 +83,21 @@ func sessionsGetCmd() *cobra.Command {
 }
 
 func sessionsReviewCmd() *cobra.Command {
-	var notes string
-	var rating int
+	var status, notes string
 	cmd := &cobra.Command{
 		Use:   "review <id>",
-		Short: "Submit a review for a session",
+		Short: "Approve or deny a completed session",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			body := map[string]any{
-				"notes":  notes,
-				"rating": rating,
+			if status != "approved" && status != "denied" {
+				return fmt.Errorf("--status is required: approved or denied")
+			}
+			body := map[string]any{"reviewStatus": status}
+			if notes != "" {
+				body["reviewNotes"] = notes
 			}
 			client := clientFromContext(cmd)
-			resp, err := client.Post(cmd.Context(), "/api/v1/sessions/"+args[0]+"/review", body)
+			resp, err := client.Patch(cmd.Context(), "/api/v1/sessions/"+args[0]+"/review", body)
 			if err != nil {
 				return fmt.Errorf("reviewing session: %w", err)
 			}
@@ -106,7 +108,7 @@ func sessionsReviewCmd() *cobra.Command {
 			return printRawJSON(resp.Body)
 		},
 	}
+	cmd.Flags().StringVar(&status, "status", "", "decision: approved or denied (required)")
 	cmd.Flags().StringVar(&notes, "notes", "", "review notes")
-	cmd.Flags().IntVar(&rating, "rating", 0, "rating (1-5)")
 	return cmd
 }

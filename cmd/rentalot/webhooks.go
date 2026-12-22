@@ -48,10 +48,10 @@ func webhooksListCmd() *cobra.Command {
 			rows := [][]string{}
 			for _, m := range extractList(raw) {
 				rows = append(rows, []string{
-					str(m, "id"), str(m, "url"), str(m, "events"), str(m, "status"),
+					str(m, "id"), str(m, "url"), str(m, "events"), str(m, "active"),
 				})
 			}
-			printTable([]string{"ID", "URL", "EVENTS", "STATUS"}, rows)
+			printTable([]string{"ID", "URL", "EVENTS", "ACTIVE"}, rows)
 			return nil
 		},
 	}
@@ -89,6 +89,9 @@ func webhooksCreateCmd() *cobra.Command {
 			if webhookURL == "" {
 				return fmt.Errorf("--url is required")
 			}
+			if len(events) == 0 {
+				return fmt.Errorf("--events is required")
+			}
 			body := map[string]any{
 				"url":    webhookURL,
 				"events": events,
@@ -107,7 +110,7 @@ func webhooksCreateCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&webhookURL, "url", "", "webhook endpoint URL (required)")
 	cmd.Flags().StringSliceVar(&events, "events", nil,
-		"comma-separated event types (e.g. contact.created,showing.scheduled)")
+		"comma-separated event types, required (e.g. contact.created,showing.booked)")
 	return cmd
 }
 
@@ -126,8 +129,15 @@ func webhooksUpdateCmd() *cobra.Command {
 			if len(events) > 0 {
 				body["events"] = events
 			}
-			if status != "" {
-				body["status"] = status
+			switch status {
+			case "":
+			case "active", "inactive":
+				body["active"] = status == "active"
+			default:
+				return fmt.Errorf("--status must be active or inactive")
+			}
+			if len(body) == 0 {
+				return fmt.Errorf("nothing to update: use --url, --events or --status")
 			}
 			client := clientFromContext(cmd)
 			resp, err := client.Patch(cmd.Context(), "/api/v1/webhooks/"+args[0], body)
@@ -175,8 +185,7 @@ func webhooksTestCmd() *cobra.Command {
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			client := clientFromContext(cmd)
-			resp, err := client.Post(cmd.Context(), "/api/v1/webhooks/"+args[0]+"/test",
-				map[string]any{"event": "test"})
+			resp, err := client.Post(cmd.Context(), "/api/v1/webhooks/"+args[0]+"/test", nil)
 			if err != nil {
 				return fmt.Errorf("testing webhook: %w", err)
 			}

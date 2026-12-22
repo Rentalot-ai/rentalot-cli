@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/spf13/cobra"
 )
@@ -34,7 +35,7 @@ func conversationsListCmd() *cobra.Command {
 			}
 			params := f.toQueryParams()
 			if contactID != "" {
-				params["contact_id"] = contactID
+				params["contactId"] = contactID
 			}
 			client := clientFromContext(cmd)
 			resp, err := client.Get(cmd.Context(), "/api/v1/conversations", params)
@@ -55,8 +56,8 @@ func conversationsListCmd() *cobra.Command {
 			rows := [][]string{}
 			for _, m := range extractList(raw) {
 				rows = append(rows, []string{
-					str(m, "id"), str(m, "contact_id"), str(m, "channel"),
-					str(m, "status"), str(m, "last_message_at"),
+					str(m, "id"), str(m, "contactId"), str(m, "channel"),
+					str(m, "status"), str(m, "lastMessageAt"),
 				})
 			}
 			printTable([]string{"ID", "CONTACT", "CHANNEL", "STATUS", "LAST MESSAGE"}, rows)
@@ -91,7 +92,7 @@ func conversationsGetCmd() *cobra.Command {
 
 func conversationsSearchCmd() *cobra.Command {
 	var query string
-	var f listFlags
+	var limit int
 	cmd := &cobra.Command{
 		Use:   "search",
 		Short: "Search conversations by message content",
@@ -99,8 +100,8 @@ func conversationsSearchCmd() *cobra.Command {
 			if query == "" {
 				return fmt.Errorf("--query is required")
 			}
-			params := f.toQueryParams()
-			params["q"] = query
+			params := (&listFlags{limit: limit}).toQueryParams()
+			params["query"] = query
 			client := clientFromContext(cmd)
 			resp, err := client.Get(cmd.Context(), "/api/v1/conversations/search", params)
 			if err != nil {
@@ -120,14 +121,15 @@ func conversationsSearchCmd() *cobra.Command {
 			rows := [][]string{}
 			for _, m := range extractList(raw) {
 				rows = append(rows, []string{
-					str(m, "id"), str(m, "contact_id"), str(m, "channel"), str(m, "status"),
+					str(m, "conversationId"), str(m, "contactName"), str(m, "channel"), str(m, "direction"),
+					str(m, "sentAt"), strings.Join(strings.Fields(str(m, "content")), " "),
 				})
 			}
-			printTable([]string{"ID", "CONTACT", "CHANNEL", "STATUS"}, rows)
+			printTable([]string{"CONVERSATION", "CONTACT", "CHANNEL", "DIRECTION", "SENT AT", "MESSAGE"}, rows)
 			return nil
 		},
 	}
 	cmd.Flags().StringVar(&query, "query", "", "search query (required)")
-	addListFlags(cmd, &f)
+	cmd.Flags().IntVar(&limit, "limit", 0, "max results to return (up to 50)")
 	return cmd
 }

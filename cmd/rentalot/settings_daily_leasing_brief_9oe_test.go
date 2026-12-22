@@ -51,8 +51,8 @@ func TestSettingsUpdateDailyLeasingBrief9oe(t *testing.T) {
 					"dailyLeasingBriefEnabled":           false,
 					"dailyLeasingBriefNoActivityEnabled": true,
 				},
-				"followup_enabled":     true,
-				"followup_delay_hours": float64(48),
+				"followupEnabled":   true,
+				"followupIdleHours": float64(48),
 			},
 		},
 		{
@@ -71,7 +71,7 @@ func TestSettingsUpdateDailyLeasingBrief9oe(t *testing.T) {
 		{
 			name: "followups omit email preferences",
 			args: []string{"--followup-enabled", "false", "--followup-delay", "24"},
-			want: map[string]any{"followup_enabled": false, "followup_delay_hours": float64(24)},
+			want: map[string]any{"followupEnabled": false, "followupIdleHours": float64(24)},
 		},
 	}
 	for _, tc := range cases {

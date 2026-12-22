@@ -1,9 +1,16 @@
 project: rentalot-cli
 versions:
     unreleased:
+        fixed:
+            - showings, conversations, sessions, webhooks, workflows and settings commands now send the field names the API accepts; creating a showing, checking availability, searching conversations and reviewing a session failed before, and some filters were ignored.
+        added:
+            - showings create and update accept --duration; showings create accepts --title and --idempotency-key; showings availability accepts --date-from and --date-to.
+        changed:
+            - sessions review takes --status approved or denied instead of --rating; workflows create takes --trigger and --file with steps instead of --type; webhooks create requires --events.
         internal:
             added:
                 - Add offline golden tests for CLI stdout, stderr, and exit status with an explicit -update workflow.
+                - Every command is tested against the published API contract (make sync-schema refreshes it).
     0.2.1:
         date: 2026-10-09
         fixed:

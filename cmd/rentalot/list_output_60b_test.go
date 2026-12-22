@@ -44,14 +44,14 @@ func rentalothz60bListCases() []rentalothz60bListCase {
 			item:    `{"id":"c01c5a7c-c448-434e-bc2e-bb910fb7c0b9","propertyId":"a824d501-4af2-440d-9cdc-0c5d3f7cef44","contactId":"0924fe36-46b7-4a84-b695-5c1c028e649b","title":"Loft tour","startTime":"2026-10-12T17:00:00Z","endTime":"2026-10-12T17:30:00Z","timeZone":"America/Los_Angeles","status":"confirmed","notes":"Use side entrance"}`,
 			headers: []string{"PROPERTY", "CONTACT", "SCHEDULED AT", "STATUS"},
 			args:    []string{"--property-id", "p1", "--contact-id", "c1"},
-			query:   url.Values{"property_id": {"p1"}, "contact_id": {"c1"}},
+			query:   url.Values{"propertyId": {"p1"}, "contactId": {"c1"}},
 		},
 		{
 			name: "conversations", command: conversationsListCmd,
 			item:    `{"id":"4fdb0fd4-a78f-4147-8ca6-cbd9d2e3b723","contactId":"0924fe36-46b7-4a84-b695-5c1c028e649b","channel":"email","status":"active","lastMessageAt":"2026-10-10T18:00:00Z","summary":"Asked about parking"}`,
 			headers: []string{"CONTACT", "CHANNEL", "STATUS", "LAST MESSAGE"},
 			args:    []string{"--contact-id", "c1"},
-			query:   url.Values{"contact_id": {"c1"}},
+			query:   url.Values{"contactId": {"c1"}},
 		},
 	}
 }

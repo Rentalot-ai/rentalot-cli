@@ -73,9 +73,10 @@ rentalot-cli contacts delete <id>
 # Showings
 rentalot-cli showings list
 rentalot-cli showings get <id>
-rentalot-cli showings create
+rentalot-cli showings create               # --property-id --contact-id --scheduled-at [--duration 30m] [--title] [--idempotency-key]
+rentalot-cli showings update <id>          # --scheduled-at [--duration] --status --notes
 rentalot-cli showings cancel <id>
-rentalot-cli showings availability         # --property-id --date-from --date-to
+rentalot-cli showings availability         # --property-id, then --date or --date-from [--date-to]
 
 # Conversations
 rentalot-cli conversations list
@@ -85,15 +86,15 @@ rentalot-cli conversations search          # --query
 # Workflows
 rentalot-cli workflows list
 rentalot-cli workflows get <id>
-rentalot-cli workflows create
-rentalot-cli workflows update <id>
+rentalot-cli workflows create              # --name --trigger manual|deep_link|automatic|scheduled --file workflow.json ({"steps": [...]})
+rentalot-cli workflows update <id>         # --name --trigger --status active|inactive --file
 rentalot-cli workflows delete <id>
 
 # Webhooks
 rentalot-cli webhooks list
 rentalot-cli webhooks get <id>
-rentalot-cli webhooks create
-rentalot-cli webhooks update <id>
+rentalot-cli webhooks create               # --url --events contact.created,showing.booked
+rentalot-cli webhooks update <id>          # --url --events --status active|inactive
 rentalot-cli webhooks delete <id>
 rentalot-cli webhooks test <id>
 
@@ -122,7 +123,7 @@ Image commands send upload metadata; upload the image bytes to the returned pres
 
 ```bash
 --json      # Machine-readable JSON output
---limit N   # Max results per page
+--limit N   # Max results per page (up to 200, lowered to your plan's page size)
 --page N    # Page number
 --timeout 2m # Total HTTP request limit (default 30s; must be positive)
 ```

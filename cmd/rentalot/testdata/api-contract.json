@@ -1,0 +1,770 @@
+{
+  "/api/v1/contacts": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit",
+        "role",
+        "status",
+        "channel",
+        "search"
+      ],
+      "required": []
+    },
+    "post": {
+      "body": [
+        "channelPreference",
+        "email",
+        "language",
+        "name",
+        "phone",
+        "referralSource",
+        "role",
+        "source",
+        "status"
+      ],
+      "query": [],
+      "required": [
+        "name"
+      ]
+    }
+  },
+  "/api/v1/contacts/{id}": {
+    "delete": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "patch": {
+      "body": [
+        "channelPreference",
+        "email",
+        "language",
+        "name",
+        "notes",
+        "phone",
+        "referralSource",
+        "role",
+        "source",
+        "status"
+      ],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/conversations": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit",
+        "contactId",
+        "status"
+      ],
+      "required": []
+    }
+  },
+  "/api/v1/conversations/search": {
+    "get": {
+      "body": [],
+      "query": [
+        "query",
+        "limit"
+      ],
+      "required": []
+    }
+  },
+  "/api/v1/conversations/{id}": {
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/conversations/{id}/messages": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit"
+      ],
+      "required": []
+    }
+  },
+  "/api/v1/drafts": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit",
+        "channel",
+        "status",
+        "contactId"
+      ],
+      "required": []
+    },
+    "post": {
+      "body": [
+        "body",
+        "channel",
+        "contactId",
+        "recipientEmail",
+        "recipientPhone"
+      ],
+      "query": [],
+      "required": [
+        "contactId",
+        "channel",
+        "body"
+      ]
+    }
+  },
+  "/api/v1/drafts/{id}": {
+    "delete": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "patch": {
+      "body": [
+        "body",
+        "channel",
+        "recipientEmail",
+        "recipientPhone",
+        "subject"
+      ],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/drafts/{id}/send": {
+    "post": {
+      "body": [],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/events": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit",
+        "startAfter",
+        "startBefore",
+        "type"
+      ],
+      "required": []
+    }
+  },
+  "/api/v1/followups": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit",
+        "status",
+        "contactId"
+      ],
+      "required": []
+    },
+    "post": {
+      "body": [
+        "contactId",
+        "conversationId",
+        "scheduledAt",
+        "sequenceStep"
+      ],
+      "query": [],
+      "required": [
+        "contactId",
+        "conversationId",
+        "scheduledAt"
+      ]
+    }
+  },
+  "/api/v1/followups/{id}": {
+    "delete": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/messages": {
+    "post": {
+      "body": [
+        "body",
+        "channel",
+        "contactId"
+      ],
+      "query": [],
+      "required": [
+        "contactId",
+        "body"
+      ]
+    }
+  },
+  "/api/v1/properties": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit",
+        "minRent",
+        "maxRent",
+        "minBedrooms",
+        "minBathrooms",
+        "availableBefore",
+        "petFriendly",
+        "hasParking",
+        "city",
+        "propertyType",
+        "bedroomType"
+      ],
+      "required": []
+    },
+    "post": {
+      "body": [
+        "address",
+        "amenities",
+        "availabilityDate",
+        "bathrooms",
+        "bedrooms",
+        "city",
+        "depositAmount",
+        "description",
+        "features",
+        "imageUrls",
+        "internalNotes",
+        "isPublic",
+        "laundry",
+        "leaseMaxMonths",
+        "leaseMinMonths",
+        "monthlyRent",
+        "moveInDate",
+        "neighborhoodDescription",
+        "ownerId",
+        "parking",
+        "petPolicy",
+        "propertyType",
+        "squareFootage",
+        "state",
+        "status",
+        "title",
+        "unitNumber",
+        "url",
+        "utilitiesIncluded",
+        "yearBuilt",
+        "zip"
+      ],
+      "query": [],
+      "required": [
+        "address",
+        "monthlyRent",
+        "bedrooms",
+        "bathrooms"
+      ]
+    }
+  },
+  "/api/v1/properties/bulk": {
+    "post": {
+      "body": [
+        "properties"
+      ],
+      "query": [],
+      "required": [
+        "properties"
+      ]
+    }
+  },
+  "/api/v1/properties/bulk/{jobId}": {
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/properties/{id}": {
+    "delete": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "patch": {
+      "body": [
+        "address",
+        "amenities",
+        "availabilityDate",
+        "bathrooms",
+        "bedrooms",
+        "city",
+        "depositAmount",
+        "description",
+        "features",
+        "internalNotes",
+        "isPublic",
+        "laundry",
+        "leaseMaxMonths",
+        "leaseMinMonths",
+        "monthlyRent",
+        "moveInDate",
+        "neighborhoodDescription",
+        "ownerId",
+        "parking",
+        "petPolicy",
+        "propertyType",
+        "squareFootage",
+        "state",
+        "status",
+        "title",
+        "unitNumber",
+        "url",
+        "utilitiesIncluded",
+        "yearBuilt",
+        "zip"
+      ],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/properties/{id}/images": {
+    "delete": {
+      "body": [
+        "imageIds"
+      ],
+      "query": [],
+      "required": [
+        "imageIds"
+      ]
+    },
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/properties/{id}/images/confirm": {
+    "post": {
+      "body": [
+        "altText",
+        "contentType",
+        "r2Key",
+        "sizeBytes"
+      ],
+      "query": [],
+      "required": [
+        "r2Key",
+        "contentType",
+        "sizeBytes"
+      ]
+    }
+  },
+  "/api/v1/properties/{id}/images/confirm-batch": {
+    "post": {
+      "body": [
+        "images"
+      ],
+      "query": [],
+      "required": [
+        "images"
+      ]
+    }
+  },
+  "/api/v1/properties/{id}/images/import": {
+    "post": {
+      "body": [
+        "urls"
+      ],
+      "query": [],
+      "required": [
+        "urls"
+      ]
+    }
+  },
+  "/api/v1/properties/{id}/images/import/{jobId}": {
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/properties/{id}/images/presign": {
+    "post": {
+      "body": [
+        "contentType",
+        "fileName",
+        "sizeBytes"
+      ],
+      "query": [],
+      "required": [
+        "fileName",
+        "contentType",
+        "sizeBytes"
+      ]
+    }
+  },
+  "/api/v1/properties/{id}/images/presign-batch": {
+    "post": {
+      "body": [
+        "images"
+      ],
+      "query": [],
+      "required": [
+        "images"
+      ]
+    }
+  },
+  "/api/v1/properties/{id}/images/reorder": {
+    "patch": {
+      "body": [
+        "imageIds"
+      ],
+      "query": [],
+      "required": [
+        "imageIds"
+      ]
+    }
+  },
+  "/api/v1/sessions": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit",
+        "contactId",
+        "workflowTemplateId",
+        "status",
+        "reviewStatus"
+      ],
+      "required": []
+    }
+  },
+  "/api/v1/sessions/{id}": {
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/sessions/{id}/review": {
+    "patch": {
+      "body": [
+        "reviewNotes",
+        "reviewStatus"
+      ],
+      "query": [],
+      "required": [
+        "reviewStatus"
+      ]
+    }
+  },
+  "/api/v1/settings": {
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "patch": {
+      "body": [
+        "agentName",
+        "allowInternationalPhone",
+        "bookingUrl",
+        "businessName",
+        "callHumanEnabled",
+        "customInstructions",
+        "defaultShowingDuration",
+        "emailPreferences",
+        "emailSignOff",
+        "externalLinkLabel",
+        "externalLinkUrl",
+        "followupEnabled",
+        "followupIdleHours",
+        "followupMaxSteps",
+        "followupTemplates",
+        "licenseNumber",
+        "maxShowingsPerDay",
+        "prescreeningEnabled",
+        "profilePublic",
+        "publicChatIntro",
+        "publicChatSuggestions",
+        "publicPhone",
+        "showExternalLinkOnCompletion",
+        "showExternalLinkOnProfile",
+        "showingBufferMinutes",
+        "showingCalendarId",
+        "timezone",
+        "voiceEnabled",
+        "voiceFirstMessage",
+        "voicePromptAddition",
+        "workingHours"
+      ],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/settings/followups": {
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "patch": {
+      "body": [
+        "enabled",
+        "idleHours",
+        "maxSteps"
+      ],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/showings": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit",
+        "propertyId",
+        "contactId",
+        "status",
+        "startAfter",
+        "startBefore"
+      ],
+      "required": []
+    },
+    "post": {
+      "body": [
+        "contactId",
+        "description",
+        "endTime",
+        "location",
+        "notes",
+        "propertyId",
+        "startTime",
+        "timeZone",
+        "title"
+      ],
+      "query": [],
+      "required": [
+        "propertyId",
+        "contactId",
+        "title",
+        "startTime",
+        "endTime"
+      ]
+    }
+  },
+  "/api/v1/showings/availability": {
+    "get": {
+      "body": [],
+      "query": [
+        "propertyId",
+        "preferredDate",
+        "dateFrom",
+        "dateTo"
+      ],
+      "required": []
+    }
+  },
+  "/api/v1/showings/{id}": {
+    "delete": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "patch": {
+      "body": [
+        "description",
+        "endTime",
+        "location",
+        "notes",
+        "startTime",
+        "status",
+        "timeZone",
+        "title"
+      ],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/webhooks": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit"
+      ],
+      "required": []
+    },
+    "post": {
+      "body": [
+        "description",
+        "events",
+        "url"
+      ],
+      "query": [],
+      "required": [
+        "url",
+        "events"
+      ]
+    }
+  },
+  "/api/v1/webhooks/{id}": {
+    "delete": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "patch": {
+      "body": [
+        "active",
+        "description",
+        "events",
+        "url"
+      ],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/webhooks/{id}/rotate-secret": {
+    "post": {
+      "body": [],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/webhooks/{id}/test": {
+    "post": {
+      "body": [],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/workflows": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit",
+        "isActive",
+        "triggerType"
+      ],
+      "required": []
+    },
+    "post": {
+      "body": [
+        "completionConfig",
+        "description",
+        "exitConditions",
+        "introMessage",
+        "isActive",
+        "isPublic",
+        "name",
+        "questionConfig",
+        "steps",
+        "triggerConfig",
+        "triggerType",
+        "voiceConfig"
+      ],
+      "query": [],
+      "required": [
+        "name",
+        "steps",
+        "triggerType"
+      ]
+    }
+  },
+  "/api/v1/workflows/runs": {
+    "get": {
+      "body": [],
+      "query": [
+        "page",
+        "limit",
+        "workflowId",
+        "contactId",
+        "status"
+      ],
+      "required": []
+    },
+    "post": {
+      "body": [
+        "contactId",
+        "propertyId",
+        "workflowId"
+      ],
+      "query": [],
+      "required": [
+        "workflowId",
+        "contactId"
+      ]
+    }
+  },
+  "/api/v1/workflows/runs/{id}": {
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    }
+  },
+  "/api/v1/workflows/{id}": {
+    "delete": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "get": {
+      "body": [],
+      "query": [],
+      "required": []
+    },
+    "patch": {
+      "body": [
+        "completionConfig",
+        "description",
+        "exitConditions",
+        "introMessage",
+        "isActive",
+        "isPublic",
+        "name",
+        "questionConfig",
+        "steps",
+        "triggerConfig",
+        "triggerType",
+        "voiceConfig"
+      ],
+      "query": [],
+      "required": []
+    }
+  }
+}

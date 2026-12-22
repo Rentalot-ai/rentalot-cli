@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strconv"
 	"unicode/utf8"
 
 	"github.com/spf13/cobra"
@@ -44,6 +45,9 @@ func settingsGetCmd() *cobra.Command {
 			// Flatten settings as key/value table.
 			rows := [][]string{}
 			if m, ok := raw.(map[string]any); ok {
+				if data, ok := m["data"].(map[string]any); ok {
+					m = data
+				}
 				for k, v := range m {
 					rows = append(rows, []string{k, fmt.Sprintf("%v", v)})
 				}
@@ -71,10 +75,14 @@ func settingsUpdateCmd() *cobra.Command {
 				body["businessName"] = businessName
 			}
 			if cmd.Flags().Changed("followup-enabled") {
-				body["followup_enabled"] = followupEnabled == "true"
+				enabled, err := strconv.ParseBool(followupEnabled)
+				if err != nil {
+					return fmt.Errorf("--followup-enabled must be true or false")
+				}
+				body["followupEnabled"] = enabled
 			}
 			if cmd.Flags().Changed("followup-delay") {
-				body["followup_delay_hours"] = followupDelay
+				body["followupIdleHours"] = followupDelay
 			}
 			emailPreferences := map[string]any{}
 			if cmd.Flags().Changed("daily-leasing-brief-enabled") {
@@ -103,7 +111,7 @@ func settingsUpdateCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&businessName, "business-name", "", "business name (max 100 characters; empty clears)")
 	cmd.Flags().StringVar(&followupEnabled, "followup-enabled", "", "enable followup messages (true/false)")
-	cmd.Flags().IntVar(&followupDelay, "followup-delay", 0, "followup delay in hours")
+	cmd.Flags().IntVar(&followupDelay, "followup-delay", 0, "hours without a reply before the first followup")
 	cmd.Flags().BoolVar(&dailyLeasingBriefEnabled, "daily-leasing-brief-enabled", false, "enable daily leasing brief emails (use =false to disable)")
 	cmd.Flags().BoolVar(&dailyLeasingBriefNoActivityEnabled, "daily-leasing-brief-no-activity-enabled", false, "enable daily leasing brief emails when there is no activity (use =false to disable)")
 	return cmd
