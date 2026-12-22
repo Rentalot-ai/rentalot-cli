@@ -2,7 +2,7 @@ module github.com/Rentalot-ai/rentalot-cli
 
 go 1.25.9
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/fatih/color v1.18.0

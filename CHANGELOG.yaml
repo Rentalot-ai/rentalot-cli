@@ -8,7 +8,7 @@ versions:
         changed:
             - sessions review takes --status approved or denied instead of --rating; workflows create takes --trigger and --file with steps instead of --type; webhooks create requires --events.
         security:
-            - Release binaries are built with Go 1.27.4, which includes current security fixes.
+            - Release binaries are built with Go 1.27.5, which includes current security fixes.
         internal:
             added:
                 - Add offline golden tests for CLI stdout, stderr, and exit status with an explicit -update workflow.

@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Security
 
-- Release binaries are built with Go 1.27.4, which includes current security fixes.
+- Release binaries are built with Go 1.27.5, which includes current security fixes.
 
 ## [0.2.1] - 2026-10-09
 
