@@ -1,6 +1,8 @@
 project: rentalot-cli
 versions:
-    unreleased:
+    unreleased: {}
+    0.3.0:
+        date: 2026-12-21
         fixed:
             - showings, conversations, sessions, webhooks, workflows and settings commands now send the field names the API accepts; creating a showing, checking availability, searching conversations and reviewing a session failed before, and some filters were ignored.
         added:
