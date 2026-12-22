@@ -18,6 +18,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - sessions review takes --status approved or denied instead of --rating; workflows create takes --trigger and --file with steps instead of --type; webhooks create requires --events.
 
+### Security
+
+- Release binaries are built with Go 1.27.4, which includes current security fixes.
+
 ## [0.2.1] - 2026-10-09
 
 ### Fixed
