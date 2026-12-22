@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
           cache: true
@@ -34,9 +34,6 @@ jobs:
 
       - name: govulncheck
         run: |
-          # Outside the module, Go falls back to the older version setup-go installed,
-          # and the scan then rejects the newer standard library.
-          export GOTOOLCHAIN="$(go env GOVERSION)"
           go install golang.org/x/vuln/cmd/govulncheck@latest
           govulncheck ./...
 
@@ -63,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
           cache: true
@@ -92,7 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
           cache: true
