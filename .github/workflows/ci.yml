@@ -34,8 +34,10 @@ jobs:
 
       - name: govulncheck
         run: |
-          # Build it with the module's toolchain, or it cannot parse that standard library.
-          GOTOOLCHAIN="$(go env GOVERSION)" go install golang.org/x/vuln/cmd/govulncheck@latest
+          # Outside the module, Go falls back to the older version setup-go installed,
+          # and the scan then rejects the newer standard library.
+          export GOTOOLCHAIN="$(go env GOVERSION)"
+          go install golang.org/x/vuln/cmd/govulncheck@latest
           govulncheck ./...
 
 
